@@ -6,15 +6,17 @@
 //
 
 import SwiftUI
+import ComposableArchitecture
 
 @main
 struct QuizMasterApp: App {
-    let persistenceController = PersistenceController.shared
-
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            HomeView(
+                store: Store(initialState: HomeFeature.State()) {
+                    HomeFeature()
+                }
+            )
         }
     }
 }
